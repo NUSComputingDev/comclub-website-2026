@@ -11,17 +11,6 @@
   ;
 }
 
-.shop-head {
-  @apply
-    flex
-    flex-col
-    gap-4
-    md:flex-row
-    md:items-end
-    md:justify-between
-  ;
-}
-
 .shop-head h1 {
   @apply
     font-heading
@@ -35,31 +24,24 @@
 .shop-head p {
   @apply
     mt-2
+    max-w-2xl
     text-slate-600
   ;
 }
 
-.shop-status {
+/* Only shown when the store is closed. */
+.shop-closed {
   @apply
-    self-start
-    px-3
-    py-1.5
-    rounded-full
-    border
-    border-slate-300
-    text-sm
+    mt-6
+    p-4
+    rounded-xl
+    border-2
+    border-outline
+    bg-white
     font-bold
-    text-slate-600
-    md:self-auto
+    text-primary
   ;
-}
-
-.shop-status--open {
-  @apply
-    border-[#9fd8b2]
-    bg-[#ecf9f0]
-    text-[#1f7a43]
-  ;
+  box-shadow: 4px 4px 0 #365486;
 }
 
 /* Category filters */

@@ -13,14 +13,13 @@ function Merch() {
   return (
     <div className='shop'>
       <header className='shop-head'>
-        <div>
-          <h1>Merch</h1>
-          <p>{store.tagline}</p>
-        </div>
-        <p className={`shop-status${store.open ? ' shop-status--open' : ''}`}>
-          {store.open ? 'Store open · order through NUSync' : 'Store closed for now'}
-        </p>
+        <h1>Merch</h1>
+        <p>{store.tagline} Pick something here, then buy it through our NUSync store.</p>
       </header>
+
+      {!store.open && (
+        <p className='shop-closed'>The store is closed right now. Check back for the next drop.</p>
+      )}
 
       <div className='shop-filters' role='group' aria-label='Filter products'>
         {FILTERS.map(({ id, label }) => {
