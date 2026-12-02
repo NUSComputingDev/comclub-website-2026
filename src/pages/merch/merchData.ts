@@ -58,6 +58,8 @@ export interface Design {
   id: string;
   name: string;
   category: string;
+  /** Which size-chart fit applies ('Regular' / 'Oversized'), when known. */
+  fit?: string;
   description: string;
   image: string;
   sizeNote?: string[];
@@ -110,6 +112,7 @@ export const designs: Design[] = merch.designs.map((design) => {
     id: design.id,
     name: design.name,
     category: design.category,
+    fit: 'fit' in design ? design.fit : undefined,
     description: design.description,
     image: design.image ? asset(design.image) : '',
     sizeNote: 'sizeNote' in design ? design.sizeNote : undefined,
@@ -136,6 +139,31 @@ export function storeSummary(): string {
   if (!store.open) return 'The store is closed right now. Check back for the next drop.';
   const prices = designs.map((design) => design.price).filter((price): price is number => price !== null);
   return `${designs.length} designs, from ${formatPrice(Math.min(...prices))}. Order through NUSync.`;
+}
+
+/** Chest width for a size in the design's fit, e.g. '38.5"', or '' when the chart doesn't cover it. */
+export function chestFor(design: Design, size: string): string {
+  const fit = sizeChart.fits.find((entry) => entry.fit === design.fit);
+  const chest = sizeChart.columns.indexOf('Chest') + 1;
+  const row = fit?.rows.find(([label]) => label === (size === 'XXL' ? '2XL' : size));
+  return row && chest ? `${row[chest]}"` : '';
+}
+
+/** A pale background in the product's colour, so a product reads as its colour before photos arrive. */
+export function tint(hex = '#dfe4ec'): string {
+  const value = parseInt(hex.slice(1), 16);
+  const channels = [value >> 16, (value >> 8) & 255, value & 255];
+  // Black, white and greys would tint to a dull grey, so they get the site's soft blue instead.
+  if (Math.max(...channels) - Math.min(...channels) < 24) return '#e7edf6';
+  const mixed = channels.map((channel) => Math.round(channel + (255 - channel) * 0.82));
+  return `rgb(${mixed.join(', ')})`;
+}
+
+/** Up to `count` other designs, same category first. */
+export function relatedTo(design: Design, count = 3): Design[] {
+  const others = designs.filter((other) => other.id !== design.id);
+  const same = others.filter((other) => other.category === design.category);
+  return [...same, ...others.filter((other) => other.category !== design.category)].slice(0, count);
 }
 
 /** "Only 2 left", "Sold out", or nothing when there's plenty. */

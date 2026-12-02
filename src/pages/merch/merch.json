@@ -6,8 +6,14 @@
     "open": true
   },
   "categories": [
-    { "id": "tees", "label": "Tees" },
-    { "id": "socks", "label": "Socks" }
+    {
+      "id": "tees",
+      "label": "Tees"
+    },
+    {
+      "id": "socks",
+      "label": "Socks"
+    }
   ],
   "rules": [
     "All merchandise is distributed on a first-come, first-served basis.",
@@ -16,28 +22,105 @@
   "sizeChart": {
     "unit": "inches",
     "note": "Measurements may vary by about 5%.",
-    "columns": ["Shoulder", "Chest", "Sleeve", "Length"],
+    "columns": [
+      "Shoulder",
+      "Chest",
+      "Sleeve",
+      "Length"
+    ],
     "fits": [
       {
         "fit": "Regular",
         "rows": [
-          ["S", 16.5, 36, 8, 26],
-          ["M", 17.5, 38.5, 8, 27],
-          ["L", 18.5, 40.5, 8, 28.5],
-          ["XL", 20, 43, 8.5, 29.5],
-          ["2XL", 21, 45.5, 8.5, 30],
-          ["3XL", 22.5, 48.5, 9, 31.5]
+          [
+            "S",
+            16.5,
+            36,
+            8,
+            26
+          ],
+          [
+            "M",
+            17.5,
+            38.5,
+            8,
+            27
+          ],
+          [
+            "L",
+            18.5,
+            40.5,
+            8,
+            28.5
+          ],
+          [
+            "XL",
+            20,
+            43,
+            8.5,
+            29.5
+          ],
+          [
+            "2XL",
+            21,
+            45.5,
+            8.5,
+            30
+          ],
+          [
+            "3XL",
+            22.5,
+            48.5,
+            9,
+            31.5
+          ]
         ]
       },
       {
         "fit": "Oversized",
         "rows": [
-          ["S", 20, 41, 10, 26],
-          ["M", 20.5, 44, 10.5, 27],
-          ["L", 21, 46, 11, 28.5],
-          ["XL", 22, 49, 11.5, 29.5],
-          ["2XL", 23, 52, 12, 30.5],
-          ["3XL", 23.5, 55, 12.5, 30.5]
+          [
+            "S",
+            20,
+            41,
+            10,
+            26
+          ],
+          [
+            "M",
+            20.5,
+            44,
+            10.5,
+            27
+          ],
+          [
+            "L",
+            21,
+            46,
+            11,
+            28.5
+          ],
+          [
+            "XL",
+            22,
+            49,
+            11.5,
+            29.5
+          ],
+          [
+            "2XL",
+            23,
+            52,
+            12,
+            30.5
+          ],
+          [
+            "3XL",
+            23.5,
+            55,
+            12.5,
+            30.5
+          ]
         ]
       }
     ]
@@ -47,51 +130,110 @@
       "id": "bug-inspector-tee",
       "name": "Bug Inspector Tee",
       "category": "tees",
+      "fit": "Regular",
       "description": "",
       "image": "",
       "variants": [
-        { "label": "Forest", "swatch": "#1f4d3a", "product": "Bug Inspector Tee - Forest" },
-        { "label": "Grey", "swatch": "#8b9099", "product": "Bug Inspector Tee - Grey" },
-        { "label": "Navy", "swatch": "#1f2b4a", "product": "Bug Inspector Tee - Navy" }
+        {
+          "label": "Forest",
+          "swatch": "#1f4d3a",
+          "product": "Bug Inspector Tee - Forest"
+        },
+        {
+          "label": "Grey",
+          "swatch": "#8b9099",
+          "product": "Bug Inspector Tee - Grey"
+        },
+        {
+          "label": "Navy",
+          "swatch": "#1f2b4a",
+          "product": "Bug Inspector Tee - Navy"
+        }
       ]
     },
     {
       "id": "major-tee",
       "name": "Major Tee",
       "category": "tees",
+      "fit": "Regular",
       "description": "One for every SoC degree.",
       "image": "",
       "variants": [
-        { "label": "Business Analytics", "product": "Major Tee - Business Analytics" },
-        { "label": "Computer Engineering", "product": "Major Tee - Computer Engineering" },
-        { "label": "Computer Science", "product": "Major Tee - Computer Science" },
-        { "label": "Information Security", "product": "Major Tee - Information Security" },
-        { "label": "Information Systems", "product": "Major Tee - Information Systems" }
+        {
+          "label": "Business Analytics",
+          "product": "Major Tee - Business Analytics"
+        },
+        {
+          "label": "Computer Engineering",
+          "product": "Major Tee - Computer Engineering"
+        },
+        {
+          "label": "Computer Science",
+          "product": "Major Tee - Computer Science"
+        },
+        {
+          "label": "Information Security",
+          "product": "Major Tee - Information Security"
+        },
+        {
+          "label": "Information Systems",
+          "product": "Major Tee - Information Systems"
+        }
       ]
     },
     {
       "id": "varsity-tee",
       "name": "Varsity Tee",
       "category": "tees",
+      "fit": "Regular",
       "description": "In cotton or dri-fit.",
       "image": "",
       "variants": [
-        { "label": "Black Dri-fit", "swatch": "#1d1d1f", "product": "Varsity Tee - Black Drifit" },
-        { "label": "Blue Cotton", "swatch": "#3d6fb5", "product": "Varsity Tee - Blue Cotton" },
-        { "label": "Blue Dri-fit", "swatch": "#3d6fb5", "product": "Varsity Tee - Blue Drifit" },
-        { "label": "White Cotton", "swatch": "#ffffff", "product": "Varsity Tee - White Cotton" },
-        { "label": "White Dri-fit", "swatch": "#ffffff", "product": "Varsity Tee - White Drifit" }
+        {
+          "label": "Black Dri-fit",
+          "swatch": "#1d1d1f",
+          "product": "Varsity Tee - Black Drifit"
+        },
+        {
+          "label": "Blue Cotton",
+          "swatch": "#3d6fb5",
+          "product": "Varsity Tee - Blue Cotton"
+        },
+        {
+          "label": "Blue Dri-fit",
+          "swatch": "#3d6fb5",
+          "product": "Varsity Tee - Blue Drifit"
+        },
+        {
+          "label": "White Cotton",
+          "swatch": "#ffffff",
+          "product": "Varsity Tee - White Cotton"
+        },
+        {
+          "label": "White Dri-fit",
+          "swatch": "#ffffff",
+          "product": "Varsity Tee - White Drifit"
+        }
       ]
     },
     {
       "id": "escr-tee",
       "name": "ESCR Tee",
       "category": "tees",
+      "fit": "Regular",
       "description": "",
       "image": "",
       "variants": [
-        { "label": "Blue", "swatch": "#3d6fb5", "product": "ESCR Tee - Blue" },
-        { "label": "White", "swatch": "#ffffff", "product": "ESCR Tee - White" }
+        {
+          "label": "Blue",
+          "swatch": "#3d6fb5",
+          "product": "ESCR Tee - Blue"
+        },
+        {
+          "label": "White",
+          "swatch": "#ffffff",
+          "product": "ESCR Tee - White"
+        }
       ]
     },
     {
@@ -100,12 +242,39 @@
       "category": "tees",
       "description": "Regular or oversized fit, in black or white.",
       "image": "",
-      "sizeNote": ["S", "M", "L", "XL", "2XL", "3XL"],
+      "sizeNote": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ],
       "variants": [
-        { "label": "Regular Black", "swatch": "#1d1d1f", "code": "T-CRB", "product": "[T-CRB] CoolSpot Bro T-Shirt (Regular Black)" },
-        { "label": "Regular White", "swatch": "#ffffff", "code": "T-CRW", "product": "[T-CRW] CoolSpot Bro T-Shirt (Regular White)" },
-        { "label": "Oversized Black", "swatch": "#1d1d1f", "code": "T-COB", "product": "[T-COB] CoolSpot Bro T-Shirt (Oversized Black)" },
-        { "label": "Oversized White", "swatch": "#ffffff", "code": "T-COW", "product": "[T-COW] CoolSpot Bro T-Shirt (Oversized White)" }
+        {
+          "label": "Regular Black",
+          "swatch": "#1d1d1f",
+          "code": "T-CRB",
+          "product": "[T-CRB] CoolSpot Bro T-Shirt (Regular Black)"
+        },
+        {
+          "label": "Regular White",
+          "swatch": "#ffffff",
+          "code": "T-CRW",
+          "product": "[T-CRW] CoolSpot Bro T-Shirt (Regular White)"
+        },
+        {
+          "label": "Oversized Black",
+          "swatch": "#1d1d1f",
+          "code": "T-COB",
+          "product": "[T-COB] CoolSpot Bro T-Shirt (Oversized Black)"
+        },
+        {
+          "label": "Oversized White",
+          "swatch": "#ffffff",
+          "code": "T-COW",
+          "product": "[T-COW] CoolSpot Bro T-Shirt (Oversized White)"
+        }
       ]
     },
     {
@@ -115,9 +284,24 @@
       "description": "",
       "image": "",
       "variants": [
-        { "label": "Black", "swatch": "#1d1d1f", "code": "S-SCB", "product": "[S-SCB] SoCCat Socks - Black" },
-        { "label": "White", "swatch": "#ffffff", "code": "S-SCW", "product": "[S-SCW] SoCCat Socks - White" },
-        { "label": "Lined Navy", "swatch": "#1f2b4a", "code": "S-SCLN", "product": "[S-SCLN] SoCCat Socks - Lined (Navy)" }
+        {
+          "label": "Black",
+          "swatch": "#1d1d1f",
+          "code": "S-SCB",
+          "product": "[S-SCB] SoCCat Socks - Black"
+        },
+        {
+          "label": "White",
+          "swatch": "#ffffff",
+          "code": "S-SCW",
+          "product": "[S-SCW] SoCCat Socks - White"
+        },
+        {
+          "label": "Lined Navy",
+          "swatch": "#1f2b4a",
+          "code": "S-SCLN",
+          "product": "[S-SCLN] SoCCat Socks - Lined (Navy)"
+        }
       ]
     },
     {
@@ -127,7 +311,12 @@
       "description": "",
       "image": "",
       "variants": [
-        { "label": "Lined Green", "swatch": "#2f6b45", "code": "S-CLG", "product": "[S-CLG] NUS Computing Socks - Lined (Green)" }
+        {
+          "label": "Lined Green",
+          "swatch": "#2f6b45",
+          "code": "S-CLG",
+          "product": "[S-CLG] NUS Computing Socks - Lined (Green)"
+        }
       ]
     }
   ]

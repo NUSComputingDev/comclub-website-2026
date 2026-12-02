@@ -1,35 +1,161 @@
-/* Merch shop and product pages. */
+/* Merch shop and product pages: the site's window motif (traffic lights, 2px outline, navy hard shadow)
+   with monospace touches, products shown on a pale version of their own colour. */
 .shop {
   @apply
     w-full
     max-w-6xl
     mx-auto
     px-4
-    py-12
+    py-10
     sm:px-8
-    md:py-16
+    md:py-14
   ;
 }
 
-.shop-head h1 {
+.shop-dots {
+  @apply
+    flex
+    gap-1.5
+  ;
+}
+
+.shop-dots>i {
+  @apply
+    block
+    w-3
+    h-3
+    rounded-full
+  ;
+}
+
+.shop-dots>i:nth-child(1) {
+  background: #ff605c;
+}
+
+.shop-dots>i:nth-child(2) {
+  background: #ffbd44;
+}
+
+.shop-dots>i:nth-child(3) {
+  background: #00ca4e;
+}
+
+/* Drop banner */
+.shop-drop {
+  @apply
+    overflow-hidden
+    rounded-2xl
+    border-2
+    border-outline
+    bg-white
+  ;
+  box-shadow: 8px 8px 0 #365486;
+}
+
+.shop-drop-bar,
+.shop-card-bar,
+.product-frame-bar,
+.size-guide-bar {
+  @apply
+    relative
+    flex
+    items-center
+    gap-3
+    px-3
+    py-2
+    border-b-2
+    border-outline
+    bg-[#f2f2f2]
+    font-mono
+    text-xs
+    text-slate-500
+  ;
+}
+
+.shop-drop-bar>span:last-child,
+.product-frame-bar>span:last-child {
+  @apply
+    absolute
+    left-1/2
+    -translate-x-1/2
+  ;
+}
+
+.shop-drop-body {
+  @apply
+    grid
+    items-center
+    gap-6
+    px-6
+    py-8
+    md:grid-cols-[1.1fr_1fr]
+    md:px-10
+    md:py-10
+  ;
+  background-color: #365486;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.shop-drop-copy h1 {
   @apply
     font-heading
     font-bold
-    text-5xl
-    text-primary
-    md:text-6xl
+    text-4xl
+    leading-tight
+    text-white
+    sm:text-5xl
   ;
 }
 
-.shop-head p {
+.shop-drop-copy p {
   @apply
-    mt-2
-    max-w-2xl
-    text-slate-600
+    mt-3
+    max-w-md
+    text-white/85
   ;
 }
 
-/* Only shown when the store is closed. */
+.shop-drop-copy .shop-drop-meta {
+  @apply
+    font-mono
+    text-sm
+    text-[#9fd0f7]
+  ;
+}
+
+.shop-drop-cta {
+  @apply
+    inline-block
+    mt-6
+    px-6
+    py-3
+    rounded-lg
+    bg-white
+    font-heading
+    font-bold
+    text-primary
+    transition-transform
+    duration-100
+    hover:-translate-y-0.5
+  ;
+  box-shadow: 4px 4px 0 #1f2f4d;
+}
+
+.shop-drop-art {
+  @apply
+    flex
+    justify-center
+  ;
+}
+
+.shop-drop-art .product-art {
+  @apply
+    w-full
+    max-w-sm
+  ;
+}
+
 .shop-closed {
   @apply
     mt-6
@@ -44,64 +170,82 @@
   box-shadow: 4px 4px 0 #365486;
 }
 
-/* Category filters */
-.shop-filters {
+/* Toolbar: file-path style categories and sort */
+.shop-toolbar {
   @apply
     flex
     flex-wrap
-    gap-2
-    mt-8
+    items-center
+    justify-between
+    gap-4
+    mt-12
     mb-6
+    scroll-mt-24
   ;
 }
 
-.shop-filters>button {
+.shop-path {
   @apply
-    inline-flex
+    flex
+    flex-wrap
     items-center
-    gap-2
-    px-4
-    py-2
-    rounded-full
-    border-2
-    border-outline
-    bg-white
-    text-sm
-    font-bold
+    gap-1
+    font-mono
+    text-base
+    text-slate-500
+  ;
+}
+
+.shop-path>button {
+  @apply
+    px-2.5
+    py-1
+    rounded-md
     text-primary
     transition-colors
     duration-100
+    hover:bg-slate-100
   ;
 }
 
-.shop-filters>button>span {
-  @apply
-    text-xs
-    text-slate-400
-  ;
-}
-
-.shop-filters>button[aria-pressed='true'] {
+.shop-path>button[aria-pressed='true'] {
   @apply
     bg-primary
     text-white
   ;
 }
 
-.shop-filters>button[aria-pressed='true']>span {
+.shop-sort {
   @apply
-    text-white/70
+    flex
+    items-center
+    gap-2
+    text-sm
+    text-slate-600
   ;
 }
 
-/* Product grid */
+.shop-sort select {
+  @apply
+    px-3
+    py-1.5
+    rounded-lg
+    border-2
+    border-outline
+    bg-white
+    font-bold
+    text-primary
+  ;
+}
+
+/* Product grid and cards */
 .shop-grid {
   @apply
     grid
-    grid-cols-2
-    gap-4
-    sm:gap-6
-    lg:grid-cols-4
+    grid-cols-1
+    gap-6
+    xs:grid-cols-2
+    lg:grid-cols-3
   ;
 }
 
@@ -117,9 +261,27 @@
     bg-white
     transition-transform
     duration-150
-    hover:-translate-y-1
+    hover:-translate-x-0.5
+    hover:-translate-y-0.5
   ;
-  box-shadow: 5px 5px 0 #365486;
+  box-shadow: 6px 6px 0 #365486;
+}
+
+.shop-card:hover {
+  box-shadow: 9px 9px 0 #365486;
+}
+
+.shop-card-bar .shop-dots>i {
+  @apply
+    w-2.5
+    h-2.5
+  ;
+}
+
+.shop-card-file {
+  @apply
+    truncate
+  ;
 }
 
 .shop-card-art {
@@ -128,8 +290,7 @@
     flex
     items-center
     justify-center
-    aspect-square
-    bg-slate-100
+    aspect-[4/3]
     border-b-2
     border-outline
   ;
@@ -143,10 +304,10 @@
   ;
 }
 
-.product-art {
+.shop-card-art .product-art {
   @apply
-    w-3/4
-    h-3/4
+    w-[82%]
+    h-[82%]
   ;
 }
 
@@ -157,10 +318,10 @@
     left-3
     px-2.5
     py-1
-    rounded-full
+    rounded-md
     bg-outline
+    font-mono
     text-xs
-    font-bold
     text-white
   ;
 }
@@ -169,28 +330,44 @@
   @apply
     flex
     flex-col
-    gap-1
-    p-3
-    sm:p-4
+    gap-2
+    p-4
   ;
 }
 
-.shop-card-body h2 {
+.shop-card-title {
+  @apply
+    flex
+    items-baseline
+    justify-between
+    gap-3
+  ;
+}
+
+.shop-card-name {
   @apply
     font-heading
     font-bold
-    text-base
+    text-xl
     leading-snug
     text-primary
-    sm:text-lg
   ;
 }
 
 .shop-card-price {
   @apply
-    text-sm
+    flex-none
+    font-heading
     font-bold
-    text-slate-700
+    text-lg
+    text-outline
+  ;
+}
+
+.shop-card-desc {
+  @apply
+    text-sm
+    text-slate-600
   ;
 }
 
@@ -198,12 +375,12 @@
   @apply
     flex
     gap-1.5
-    mt-1
   ;
 }
 
-.shop-swatches>li {
+.shop-swatches>i {
   @apply
+    block
     w-4
     h-4
     rounded-full
@@ -214,7 +391,7 @@
 
 .shop-card-options {
   @apply
-    mt-1
+    font-mono
     text-xs
     text-slate-500
   ;
@@ -223,20 +400,27 @@
 .shop-footnote {
   @apply
     mt-10
+    font-mono
     text-xs
     text-slate-500
   ;
 }
 
 /* Product page */
-.product-back {
+.product-path {
   @apply
-    inline-flex
-    items-center
-    gap-1
+    flex
+    flex-wrap
+    gap-2
     mb-6
+    font-mono
     text-sm
-    font-bold
+    text-slate-500
+  ;
+}
+
+.product-path a {
+  @apply
     text-primary
     hover:underline
   ;
@@ -246,34 +430,93 @@
   @apply
     grid
     gap-8
-    md:grid-cols-2
+    md:grid-cols-[1.15fr_1fr]
     md:gap-12
   ;
 }
 
-.product-art-frame {
+.product-gallery {
+  @apply
+    md:sticky
+    md:top-24
+    md:self-start
+  ;
+}
+
+.product-frame {
+  @apply
+    overflow-hidden
+    rounded-2xl
+    border-2
+    border-outline
+    bg-white
+  ;
+  box-shadow: 8px 8px 0 #365486;
+}
+
+.product-frame-art {
   @apply
     flex
     items-center
     justify-center
     aspect-square
-    overflow-hidden
-    rounded-2xl
-    border-2
-    border-outline
-    bg-slate-100
-    md:sticky
-    md:top-24
-    md:self-start
+    transition-colors
+    duration-200
   ;
-  box-shadow: 8px 8px 0 #365486;
 }
 
-.product-art-frame>img {
+.product-frame-art>img {
   @apply
     w-full
     h-full
     object-cover
+  ;
+}
+
+.product-frame-art .product-art {
+  @apply
+    w-3/4
+    h-3/4
+  ;
+}
+
+.product-thumbs {
+  @apply
+    flex
+    flex-wrap
+    gap-3
+    mt-5
+  ;
+}
+
+.product-thumbs>button {
+  @apply
+    flex
+    items-center
+    justify-center
+    w-16
+    h-16
+    rounded-xl
+    border-2
+    border-slate-300
+    transition-colors
+    duration-100
+    hover:border-primary
+  ;
+}
+
+.product-thumbs>button[aria-pressed='true'] {
+  @apply
+    border-primary
+  ;
+  box-shadow: 3px 3px 0 #365486;
+}
+
+.product-thumbs .product-art,
+.product-thumbs img {
+  @apply
+    w-3/4
+    h-3/4
   ;
 }
 
@@ -282,16 +525,19 @@
     font-heading
     font-bold
     text-4xl
+    leading-tight
     text-primary
+    md:text-5xl
   ;
 }
 
 .product-price {
   @apply
     mt-2
-    text-2xl
+    font-heading
     font-bold
-    text-slate-800
+    text-2xl
+    text-outline
   ;
 }
 
@@ -302,28 +548,86 @@
   ;
 }
 
-.product-options {
+.product-block {
   @apply
     mt-7
   ;
 }
 
-.product-options legend {
+.product-label-row {
   @apply
-    mb-3
-    text-sm
-    text-slate-600
+    flex
+    items-baseline
+    justify-between
   ;
 }
 
-.product-options legend b {
+.product-label {
   @apply
+    mb-3
+    text-sm
+    text-slate-500
+  ;
+}
+
+.product-label b {
+  @apply
+    ml-1
     text-primary
   ;
 }
 
-.product-variants,
-.product-sizes {
+.product-guide {
+  @apply
+    font-mono
+    text-sm
+    text-primary
+    underline
+    decoration-highlight
+    underline-offset-4
+  ;
+}
+
+/* Round colour swatches */
+.product-swatches {
+  @apply
+    flex
+    flex-wrap
+    gap-3
+  ;
+}
+
+.product-swatches>button {
+  @apply
+    relative
+    w-10
+    h-10
+    rounded-full
+    border-2
+    border-slate-300
+  ;
+  outline-offset: 3px;
+}
+
+.product-swatches>button[aria-pressed='true'] {
+  outline: 2px solid #365486;
+}
+
+.product-swatches>button.is-out::after {
+  content: '';
+  @apply
+    absolute
+    left-1/2
+    top-1/2
+    w-[130%]
+    h-0.5
+    bg-slate-500
+  ;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* Text options (e.g. Major Tee degrees) */
+.product-options {
   @apply
     flex
     flex-wrap
@@ -331,11 +635,8 @@
   ;
 }
 
-.product-variants>button {
+.product-options>button {
   @apply
-    inline-flex
-    items-center
-    gap-2
     px-3.5
     py-2
     rounded-lg
@@ -345,52 +646,61 @@
     text-sm
     font-bold
     text-slate-700
-    transition-colors
-    duration-100
     hover:border-primary
   ;
 }
 
-.product-variants>button[aria-pressed='true'] {
+.product-options>button[aria-pressed='true'] {
   @apply
     border-primary
-    text-primary
+    bg-primary
+    text-white
   ;
-  box-shadow: 3px 3px 0 #365486;
 }
 
-.product-variants>button.is-out {
+.product-options>button.is-out {
   @apply
     text-slate-400
     line-through
   ;
 }
 
-.product-swatch {
+/* Size tiles with chest width */
+.product-sizes {
   @apply
-    w-4
-    h-4
-    rounded-full
-    border
-    border-slate-400
+    grid
+    grid-cols-4
+    gap-2
+    sm:grid-cols-5
   ;
 }
 
 .product-sizes>button {
   @apply
-    min-w-[3.25rem]
-    px-3
-    py-2
+    flex
+    flex-col
+    items-center
+    justify-center
+    py-2.5
     rounded-lg
     border-2
     border-slate-300
     bg-white
-    text-sm
+    font-heading
     font-bold
-    text-slate-700
+    text-slate-800
     transition-colors
     duration-100
     hover:border-primary
+  ;
+}
+
+.product-sizes>button small {
+  @apply
+    font-mono
+    text-[11px]
+    font-normal
+    text-slate-500
   ;
 }
 
@@ -399,6 +709,12 @@
     border-primary
     bg-primary
     text-white
+  ;
+}
+
+.product-sizes>button[aria-pressed='true'] small {
+  @apply
+    text-white/75
   ;
 }
 
@@ -418,30 +734,74 @@
     mt-2
     min-h-[1.25rem]
     text-sm
+    text-slate-500
+  ;
+}
+
+/* Quantity + buy */
+.product-buy-row {
+  @apply
+    flex
+    gap-3
+    mt-7
+  ;
+}
+
+.product-qty {
+  @apply
+    flex
+    flex-none
+    items-center
+    rounded-xl
+    border-2
+    border-outline
+    bg-white
+  ;
+}
+
+.product-qty>button {
+  @apply
+    w-11
+    h-full
     font-bold
-    text-[#b45309]
+    text-xl
+    text-primary
+    hover:bg-slate-100
+  ;
+}
+
+.product-qty>output {
+  @apply
+    w-8
+    text-center
+    font-heading
+    font-bold
   ;
 }
 
 .product-buy {
   @apply
     inline-flex
+    flex-1
     items-center
     justify-center
     gap-2
-    w-full
-    mt-6
-    px-6
+    px-4
     py-3.5
     rounded-xl
+    border-2
+    border-outline
     bg-primary
     font-heading
     font-bold
-    text-lg
+    text-base
+    whitespace-nowrap
     text-white
+    sm:px-5
+    sm:text-lg
     transition-transform
     duration-100
-    hover:scale-[1.02]
+    hover:-translate-y-0.5
   ;
   box-shadow: 4px 4px 0 #333333;
 }
@@ -455,10 +815,11 @@
 
 .product-buy--off {
   @apply
+    border-slate-300
     bg-slate-200
     text-slate-500
     cursor-default
-    hover:scale-100
+    hover:translate-y-0
   ;
   box-shadow: none;
 }
@@ -475,25 +836,13 @@
 .product-note {
   @apply
     mt-7
-    p-4
-    rounded-xl
-    border-2
-    border-slate-200
-    bg-slate-50
   ;
 }
 
-.product-note h3 {
+.product-note-help {
   @apply
-    font-heading
-    font-bold
-    text-primary
-  ;
-}
-
-.product-note>p {
-  @apply
-    mt-1
+    -mt-1
+    mb-3
     text-sm
     text-slate-600
   ;
@@ -504,7 +853,6 @@
     grid
     grid-cols-2
     gap-2
-    mt-3
     sm:grid-cols-3
   ;
 }
@@ -517,18 +865,18 @@
     px-3
     py-2
     rounded-lg
-    border
+    border-2
     border-slate-300
     bg-white
-    text-sm
   ;
 }
 
 .product-note-sizes>li>span {
   @apply
     flex-1
+    font-heading
     font-bold
-    text-slate-700
+    text-slate-800
   ;
 }
 
@@ -578,7 +926,7 @@
     rounded-lg
     border
     border-slate-300
-    bg-white
+    bg-slate-50
     font-mono
     text-sm
     break-all
@@ -628,9 +976,9 @@
   @apply
     pb-4
     pl-5
+    space-y-1
     text-sm
     text-slate-600
-    space-y-1
   ;
 }
 
@@ -646,35 +994,89 @@
   ;
 }
 
-.product-chart {
+/* Related */
+.product-related {
+  @apply
+    mt-16
+  ;
+}
+
+.product-related h2 {
+  @apply
+    mb-6
+    font-heading
+    font-bold
+    text-2xl
+    text-primary
+  ;
+}
+
+/* Size guide popup */
+.size-guide {
+  @apply
+    w-[min(42rem,calc(100%-2rem))]
+    p-0
+    overflow-hidden
+    rounded-2xl
+    border-2
+    border-outline
+  ;
+  box-shadow: 8px 8px 0 #365486;
+}
+
+.size-guide::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.size-guide-bar>span:nth-child(2) {
+  @apply
+    flex-1
+    text-center
+  ;
+}
+
+.size-guide-bar>button {
+  @apply
+    w-7
+    h-7
+    rounded-md
+    text-lg
+    leading-none
+    text-slate-600
+    hover:bg-slate-200
+  ;
+}
+
+.size-guide-body {
   @apply
     flex
     flex-col
-    gap-4
-    pb-4
+    gap-5
+    p-5
     overflow-x-auto
     text-sm
   ;
 }
 
-.product-chart table {
+.size-guide-body table {
   @apply
     w-full
     text-center
   ;
 }
 
-.product-chart caption {
+.size-guide-body caption {
   @apply
-    mb-1
+    mb-2
     text-left
+    font-heading
     font-bold
-    text-slate-700
+    text-primary
   ;
 }
 
-.product-chart th,
-.product-chart td {
+.size-guide-body th,
+.size-guide-body td {
   @apply
     px-2
     py-1.5
@@ -683,15 +1085,15 @@
   ;
 }
 
-.product-chart thead th {
+.size-guide-body thead th {
   @apply
     bg-slate-100
-    text-slate-700
   ;
 }
 
-.product-chart>p {
+.size-guide-body>p {
   @apply
+    font-mono
     text-xs
     text-slate-500
   ;
