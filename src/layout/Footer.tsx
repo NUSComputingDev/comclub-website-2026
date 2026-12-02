@@ -48,6 +48,7 @@ function Footer() {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Events', to: '/events' },
+    { label: 'Merch', to: '/merch' },
     { label: 'Resources', to: '/resources' },
     { label: 'Feedback', to: '/feedback' },
   ];

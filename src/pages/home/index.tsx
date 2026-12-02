@@ -4,6 +4,7 @@ import EventsPreview from './EventsPreview';
 import Gallery from './Gallery';
 import HomeFeedback from './HomeFeedback';
 import HomeHero from './HomeHero';
+import HomeMerch from './HomeMerch';
 import NusPosts from './NusPosts';
 
 function Home() {
@@ -23,6 +24,8 @@ function Home() {
           { type: 'features', label: 'Features' },
         ]}
       />
+
+      <HomeMerch />
 
       <HomeFeedback />
     </div>

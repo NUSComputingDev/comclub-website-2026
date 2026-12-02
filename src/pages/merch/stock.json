@@ -1,0 +1,810 @@
+{
+  "store": "https://nusync.nus.edu.sg/store?store_id=217",
+  "updatedAt": "2026-12-02T14:00:00+08:00",
+  "products": [
+    {
+      "name": "Bug Inspector Tee - Forest (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 13
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (5XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (7XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 103
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 96
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 48
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 45
+    },
+    {
+      "name": "Bug Inspector Tee - Forest (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 18
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (5XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (7XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 49
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 51
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 24
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 17
+    },
+    {
+      "name": "Bug Inspector Tee - Grey (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 5
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 14
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 81
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 95
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 41
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 40
+    },
+    {
+      "name": "Bug Inspector Tee - Navy (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 17
+    },
+    {
+      "name": "ESCR Tee - Blue (2XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 12
+    },
+    {
+      "name": "ESCR Tee - Blue (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 6
+    },
+    {
+      "name": "ESCR Tee - Blue (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 93
+    },
+    {
+      "name": "ESCR Tee - Blue (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 80
+    },
+    {
+      "name": "ESCR Tee - Blue (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 37
+    },
+    {
+      "name": "ESCR Tee - Blue (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 29
+    },
+    {
+      "name": "ESCR Tee - White (2XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 13
+    },
+    {
+      "name": "ESCR Tee - White (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 7
+    },
+    {
+      "name": "ESCR Tee - White (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "ESCR Tee - White (7XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "ESCR Tee - White (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 77
+    },
+    {
+      "name": "ESCR Tee - White (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 77
+    },
+    {
+      "name": "ESCR Tee - White (S)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "ESCR Tee - White (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 29
+    },
+    {
+      "name": "Major Tee - Business Analytics (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 5
+    },
+    {
+      "name": "Major Tee - Business Analytics (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Business Analytics (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Business Analytics (7XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Business Analytics (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 46
+    },
+    {
+      "name": "Major Tee - Business Analytics (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 51
+    },
+    {
+      "name": "Major Tee - Business Analytics (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 20
+    },
+    {
+      "name": "Major Tee - Business Analytics (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 16
+    },
+    {
+      "name": "Major Tee - Business Analytics (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 8
+    },
+    {
+      "name": "Major Tee - Computer Engineering (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Computer Engineering (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Major Tee - Computer Engineering (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Computer Engineering (7XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Computer Engineering (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 24
+    },
+    {
+      "name": "Major Tee - Computer Engineering (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 15
+    },
+    {
+      "name": "Major Tee - Computer Engineering (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 9
+    },
+    {
+      "name": "Major Tee - Computer Engineering (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 5
+    },
+    {
+      "name": "Major Tee - Computer Engineering (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Computer Science (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 8
+    },
+    {
+      "name": "Major Tee - Computer Science (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 3
+    },
+    {
+      "name": "Major Tee - Computer Science (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Computer Science (7XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Computer Science (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 56
+    },
+    {
+      "name": "Major Tee - Computer Science (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 33
+    },
+    {
+      "name": "Major Tee - Computer Science (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 8
+    },
+    {
+      "name": "Major Tee - Computer Science (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 4
+    },
+    {
+      "name": "Major Tee - Computer Science (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 14
+    },
+    {
+      "name": "Major Tee - Information Security (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Major Tee - Information Security (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Major Tee - Information Security (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Information Security (7XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Information Security (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 13
+    },
+    {
+      "name": "Major Tee - Information Security (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 13
+    },
+    {
+      "name": "Major Tee - Information Security (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 3
+    },
+    {
+      "name": "Major Tee - Information Security (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 4
+    },
+    {
+      "name": "Major Tee - Information Security (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Information Systems (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Major Tee - Information Systems (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Major Tee - Information Systems (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Major Tee - Information Systems (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 30
+    },
+    {
+      "name": "Major Tee - Information Systems (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 36
+    },
+    {
+      "name": "Major Tee - Information Systems (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 17
+    },
+    {
+      "name": "Major Tee - Information Systems (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 11
+    },
+    {
+      "name": "Major Tee - Information Systems (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 3
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 5
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (4XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 55
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 57
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 25
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 29
+    },
+    {
+      "name": "Varsity Tee - Black Drifit (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 10
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (2XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 22
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 11
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 136
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 97
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 36
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 67
+    },
+    {
+      "name": "Varsity Tee - Blue Cotton (XS)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 9
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (5XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 1
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (7XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 122
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (M)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 54
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 95
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (XS)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - Blue Drifit (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 23
+    },
+    {
+      "name": "Varsity Tee - White Cotton (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 6
+    },
+    {
+      "name": "Varsity Tee - White Cotton (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 141
+    },
+    {
+      "name": "Varsity Tee - White Cotton (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 143
+    },
+    {
+      "name": "Varsity Tee - White Cotton (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 52
+    },
+    {
+      "name": "Varsity Tee - White Cotton (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 50
+    },
+    {
+      "name": "Varsity Tee - White Cotton (XS)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - White Cotton (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 24
+    },
+    {
+      "name": "Varsity Tee - White Drifit (3XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 11
+    },
+    {
+      "name": "Varsity Tee - White Drifit (4XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 2
+    },
+    {
+      "name": "Varsity Tee - White Drifit (5XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - White Drifit (7XL)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - White Drifit (L)",
+      "price": 15,
+      "soldOut": false,
+      "available": 130
+    },
+    {
+      "name": "Varsity Tee - White Drifit (M)",
+      "price": 15,
+      "soldOut": false,
+      "available": 125
+    },
+    {
+      "name": "Varsity Tee - White Drifit (S)",
+      "price": 15,
+      "soldOut": false,
+      "available": 59
+    },
+    {
+      "name": "Varsity Tee - White Drifit (XL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 62
+    },
+    {
+      "name": "Varsity Tee - White Drifit (XS)",
+      "price": 15,
+      "soldOut": true,
+      "available": 0
+    },
+    {
+      "name": "Varsity Tee - White Drifit (XXL)",
+      "price": 15,
+      "soldOut": false,
+      "available": 28
+    },
+    {
+      "name": "[T-CRB] CoolSpot Bro T-Shirt (Regular Black)",
+      "price": 18,
+      "soldOut": false,
+      "available": 189
+    },
+    {
+      "name": "[T-CRW] CoolSpot Bro T-Shirt (Regular White)",
+      "price": 18,
+      "soldOut": false,
+      "available": 210
+    },
+    {
+      "name": "[T-COB] CoolSpot Bro T-Shirt (Oversized Black)",
+      "price": 18,
+      "soldOut": false,
+      "available": 183
+    },
+    {
+      "name": "[T-COW] CoolSpot Bro T-Shirt (Oversized White)",
+      "price": 18,
+      "soldOut": false,
+      "available": 211
+    },
+    {
+      "name": "[S-SCB] SoCCat Socks - Black",
+      "price": 5,
+      "soldOut": false,
+      "available": 79
+    },
+    {
+      "name": "[S-SCW] SoCCat Socks - White",
+      "price": 5,
+      "soldOut": false,
+      "available": 85
+    },
+    {
+      "name": "[S-SCLN] SoCCat Socks - Lined (Navy)",
+      "price": 5,
+      "soldOut": false,
+      "available": 167
+    },
+    {
+      "name": "[S-CLG] NUS Computing Socks - Lined (Green)",
+      "price": 5,
+      "soldOut": false,
+      "available": 174
+    }
+  ]
+}
