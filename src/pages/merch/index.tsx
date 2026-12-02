@@ -66,7 +66,7 @@ function Merch() {
       </ul>
 
       <p className='shop-footnote'>
-        Stock as of {stockUpdated}. NUSync has the final say on what&#39;s left.
+        Stock last updated {stockUpdated}.
       </p>
     </div>
   );

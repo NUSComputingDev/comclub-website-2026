@@ -220,7 +220,7 @@ function Product() {
             </details>
           </div>
 
-          <p className='shop-footnote'>Stock as of {stockUpdated}.</p>
+          <p className='shop-footnote'>Stock last updated {stockUpdated}.</p>
         </div>
       </div>
     </div>
