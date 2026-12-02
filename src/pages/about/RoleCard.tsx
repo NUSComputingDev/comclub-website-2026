@@ -17,6 +17,10 @@ export interface MemberProfile {
   quote?: string;
   quoteNote?: string;
   quoteStyle?: 'terminal' | 'terminal-danger' | 'note' | 'zen' | 'quest' | 'fire' | 'clean';
+  /** BCP 47 language of the quote when it isn't English, e.g. 'ko'. */
+  quoteLang?: string;
+  /** English translation; when set, the quote gets a "See translation" toggle. */
+  quoteTranslation?: string;
   socials?: MemberSocials;
 }
 

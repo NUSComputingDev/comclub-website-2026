@@ -1,6 +1,6 @@
 /* eslint-disable @stylistic/max-len -- brand SVG paths are single long strings */
-import React from 'react';
-import { GlobeAltIcon, MailIcon } from '@heroicons/react/solid';
+import React, { useState } from 'react';
+import { GlobeAltIcon, MailIcon, TranslateIcon } from '@heroicons/react/solid';
 import { MemberPhoto, MemberProfile, MemberSocials, RoleMember } from './RoleCard';
 import './MemberModal.css';
 
@@ -64,11 +64,19 @@ function SocialIcon({ name }: { name: keyof MemberSocials }) {
   }
 }
 
-interface QuoteBlockProps {
+interface QuoteBodyProps {
   quote: string;
   note?: string;
   style?: 'terminal' | 'terminal-danger' | 'note' | 'zen' | 'quest' | 'fire' | 'clean';
+  lang?: string;
 }
+
+interface QuoteBlockProps extends QuoteBodyProps {
+  translation?: string;
+}
+
+// The word that burns in the fire quote, in the original and in the translation.
+const FIRE_WORDS = ['모르겠어요', 'don\'t know'];
 
 interface QuoteTerminalProps {
   quote: string;
@@ -118,14 +126,39 @@ function QuoteTerminal({ quote, note, danger = false }: QuoteTerminalProps) {
   );
 }
 
-function QuoteBlock({ quote, note, style = 'terminal' }: QuoteBlockProps) {
+// The quote with a "See translation" toggle underneath when the profile has a translation.
+function QuoteBlock({ quote, note, style, lang, translation }: QuoteBlockProps) {
+  const [translated, setTranslated] = useState(false);
+  const showTranslation = translated && Boolean(translation);
+
+  return (
+    <>
+      <QuoteBody
+        quote={showTranslation ? translation! : quote}
+        note={note}
+        style={style}
+        lang={showTranslation ? 'en' : lang}
+      />
+      {translation && (
+        <button
+          type='button'
+          className='member-quote-translate'
+          aria-pressed={showTranslation}
+          onClick={() => setTranslated((current) => !current)}
+        >
+          <TranslateIcon aria-hidden='true' />
+          {showTranslation ? 'See original' : 'See translation'}
+        </button>
+      )}
+    </>
+  );
+}
+
+function QuoteBody({ quote, note, style = 'terminal', lang }: QuoteBodyProps) {
   if (style === 'note') {
     return (
       <div className='member-quote-note'>
-        <span className='member-quote-note-text'>
-          {quote}
-          <span className='member-quote-note-caret' aria-hidden='true'></span>
-        </span>
+        <span className='member-quote-note-text' lang={lang}>{quote}</span>
       </div>
     );
   }
@@ -133,10 +166,7 @@ function QuoteBlock({ quote, note, style = 'terminal' }: QuoteBlockProps) {
   if (style === 'zen') {
     return (
       <blockquote className='member-quote-zen'>
-        <span className='member-quote-zen-text'>
-          {quote}
-          <span className='member-quote-zen-caret' aria-hidden='true'>|</span>
-        </span>
+        <span className='member-quote-zen-text' lang={lang}>{quote}</span>
       </blockquote>
     );
   }
@@ -144,18 +174,15 @@ function QuoteBlock({ quote, note, style = 'terminal' }: QuoteBlockProps) {
   if (style === 'clean') {
     return (
       <blockquote className='member-quote-clean'>
-        <span className='member-quote-clean-text'>
-          {quote}
-          <span className='member-quote-clean-caret' aria-hidden='true'>|</span>
-        </span>
+        <span className='member-quote-clean-text' lang={lang}>{quote}</span>
       </blockquote>
     );
   }
 
   if (style === 'fire') {
-    const word = '모르겠어요';
-    const index = quote.indexOf(word);
-    const content = index === -1
+    const word = FIRE_WORDS.find((candidate) => quote.includes(candidate));
+    const index = word ? quote.indexOf(word) : -1;
+    const content = !word || index === -1
       ? quote
       : (
         <>
@@ -216,10 +243,7 @@ function QuoteBlock({ quote, note, style = 'terminal' }: QuoteBlockProps) {
             <feDisplacementMap in='SourceGraphic' in2='noise' scale='30' xChannelSelector='R' yChannelSelector='G' />
           </filter>
         </svg>
-        <span className='member-quote-fire-text'>
-          {content}
-          <span className='member-quote-fire-caret' aria-hidden='true'>█</span>
-        </span>
+        <span className='member-quote-fire-text' lang={lang}>{content}</span>
         <span className='member-quote-fire-embers' aria-hidden='true'>
           <span></span>
           <span></span>
@@ -239,7 +263,7 @@ function QuoteBlock({ quote, note, style = 'terminal' }: QuoteBlockProps) {
           Quest log
           <span className='member-quote-quest-xp'>+50 XP</span>
         </span>
-        <span className='member-quote-quest-text'>{quote}</span>
+        <span className='member-quote-quest-text' lang={lang}>{quote}</span>
         <span className='member-quote-quest-caret' aria-hidden='true'>▼</span>
       </div>
     );
@@ -296,9 +320,12 @@ function ProfileBody({ member, profile }: ProfileBodyProps) {
       {
         profile?.quote && (
           <QuoteBlock
+            key={member.name}
             quote={profile.quote}
             note={profile.quoteNote}
             style={profile.quoteStyle}
+            lang={profile.quoteLang}
+            translation={profile.quoteTranslation}
           ></QuoteBlock>
         )
       }

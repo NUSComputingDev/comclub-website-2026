@@ -339,19 +339,6 @@
   ;
 }
 
-.member-quote-note-caret {
-  @apply
-    inline-block
-    w-[2.5px]
-    h-[1.05em]
-    ml-1
-    rounded-full
-    bg-amber-700/75
-  ;
-  vertical-align: -0.12em;
-  animation: terminal-blink 1.2s steps(1) infinite;
-}
-
 /* Zen quote: airy, centred, two lines with breathing room. */
 .member-quote-zen {
   @apply
@@ -387,16 +374,6 @@
   @apply
     inline-block
   ;
-}
-
-.member-quote-zen-caret {
-  @apply
-    inline-block
-    ml-1
-    text-[15px]
-    text-highlight/60
-  ;
-  animation: terminal-blink 1.2s steps(1) infinite;
 }
 
 
@@ -496,15 +473,6 @@
   ;
 }
 
-.member-quote-clean-caret {
-  @apply
-    inline-block
-    ml-1
-    text-primary/50
-  ;
-  animation: terminal-blink 1.2s steps(1) infinite;
-}
-
 /* Fire quote. */
 .member-quote-fire {
   @apply
@@ -599,17 +567,6 @@
   width: 0;
   height: 0;
   overflow: hidden;
-}
-
-.member-quote-fire-caret {
-  @apply
-    inline-block
-    ml-1
-    align-middle
-    text-[13px]
-    text-amber-300
-  ;
-  animation: terminal-blink 1s steps(1) infinite;
 }
 
 .member-quote-fire-embers>span {
@@ -760,6 +717,43 @@
   }
 }
 
+/* "See translation" toggle under a quote that isn't in English. */
+.member-quote-translate {
+  @apply
+    inline-flex
+    items-center
+    gap-1.5
+    mt-2
+    px-2.5
+    py-1
+    rounded-full
+    text-xs
+    font-bold
+    text-primary
+    transition-colors
+    duration-100
+    hover:bg-slate-100
+  ;
+  align-self: flex-start;
+}
+
+.member-quote-translate>svg {
+  @apply
+    w-4
+    h-4
+    flex-none
+  ;
+}
+
+.member-quote-translate:focus-visible {
+  @apply
+    outline
+    outline-2
+    outline-offset-2
+    outline-highlight
+  ;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* The SVG noise animates on its own, so drop the filter and keep the static heat. */
   .member-quote-fire-word::before {
@@ -769,13 +763,9 @@
   .member-modal-backdrop,
   .member-modal,
   .member-quote-caret,
-  .member-quote-note-caret,
-  .member-quote-zen-caret,
   .member-quote-quest-caret,
-  .member-quote-fire-caret,
   .member-quote-fire-word::before,
-  .member-quote-fire-embers>span,
-  .member-quote-clean-caret {
+  .member-quote-fire-embers>span {
     animation: none;
   }
 }

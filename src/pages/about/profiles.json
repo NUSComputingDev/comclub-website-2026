@@ -73,7 +73,9 @@
     "gradYear": "2029",
     "email": "joshuaeu@nuscomputing.com",
     "quote": "한국어를 모르겠어요 ㅠㅠ",
-    "quoteStyle": "fire"
+    "quoteStyle": "fire",
+    "quoteLang": "ko",
+    "quoteTranslation": "I don't know Korean T_T"
   },
   "Zhang Jiayi (Jan)": {
     "major": "Computer Science",
