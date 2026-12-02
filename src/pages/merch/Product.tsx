@@ -1,16 +1,24 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { GoArrowUpRight } from 'react-icons/go';
 import ProductArt from './ProductArt';
 import ShopCard from './ShopCard';
 import {
-  Variant, chestFor, designs, formatPrice, relatedTo, rules, sizeChart, stockNote, stockUpdated, store, tint,
+  Variant, checkoutUrl, chestFor, designs, formatPrice, relatedTo, rules, sizeChart, stockNote, stockUpdated, store,
+  tint,
 } from './merchData';
 import NotFound from '../notfound';
 import './index.css';
 
 // CoolSpot shirts are one NUSync row per colour; the size goes in a checkout note like "T-CRB: M (1), T-CRB: XL (2),".
-function SizeNoteBuilder({ variant, sizes }: { variant: Variant; sizes: string[] }) {
+interface SizeNoteBuilderProps {
+  variant: Variant;
+  sizes: string[];
+  /** Reports how many shirts are picked in total, which becomes the quantity sent to NUSync. */
+  onTotal: (total: number) => void;
+}
+
+function SizeNoteBuilder({ variant, sizes, onTotal }: SizeNoteBuilderProps) {
   const [counts, setCounts] = useState<Record<string, number>>({});
   const [copied, setCopied] = useState(false);
   const picked = sizes.filter((size) => counts[size] > 0);
@@ -21,6 +29,9 @@ function SizeNoteBuilder({ variant, sizes }: { variant: Variant; sizes: string[]
     setCopied(false);
     setCounts((current) => ({ ...current, [size]: Math.max(0, Math.min(9, (current[size] || 0) + by)) }));
   };
+
+  // Report the total after every change, from the committed counts so quick clicks aren't lost.
+  useEffect(() => onTotal(total), [total, onTotal]);
 
   const copyNote = async () => {
     try {
@@ -108,6 +119,7 @@ function ProductPage({ designId }: { designId?: string }) {
   });
   const [size, setSize] = useState('');
   const [quantity, setQuantity] = useState(1);
+  const [noteTotal, setNoteTotal] = useState(0);
   const guide = useRef<HTMLDialogElement>(null);
 
   if (!design) return <NotFound />;
@@ -117,13 +129,35 @@ function ProductPage({ designId }: { designId?: string }) {
   const buyable = store.open && variant.inStore && !variant.soldOut;
   const hasSwatches = design.variants.some((option) => option.swatch);
   const usesNote = Boolean(design.sizeNote);
-  const total = variant.price === null ? null : variant.price * quantity;
   const category = design.category;
+
+  // Can't order more than what's left of the chosen size (or of the item, for things without sizes).
+  const MAX_QUANTITY = 9;
+  const stockFor = (available?: number) => Math.max(1, Math.min(MAX_QUANTITY, available ?? MAX_QUANTITY));
+  const maxQuantity = stockFor(variant.sizes.length ? chosen?.available : variant.available);
 
   const pickVariant = (index: number) => {
     setVariantIndex(index);
     setSize('');
+    setNoteTotal(0);
+    setQuantity((current) => Math.min(current, stockFor(design.variants[index].available)));
   };
+
+  const pickSize = (entry: { size: string; available?: number }) => {
+    setSize(entry.size);
+    setQuantity((current) => Math.min(current, stockFor(entry.available)));
+  };
+
+  // What Buy sends to NUSync: the chosen size's row (or the item's own row) and the quantity, pre-filled.
+  const rowId = variant.sizes.length ? chosen?.id : variant.id;
+  const buyQuantity = usesNote ? noteTotal : quantity;
+  const buyLink = buyable && rowId && buyQuantity > 0 ? checkoutUrl([{ id: rowId, quantity: buyQuantity }]) : '';
+  const buyTotal = variant.price === null ? null : variant.price * buyQuantity;
+  let blockedLabel = 'Not in the store right now';
+  if (!store.open) blockedLabel = 'Store closed';
+  else if (variant.soldOut) blockedLabel = 'Sold out';
+  else if (variant.sizes.length && !chosen) blockedLabel = 'Choose a size';
+  else if (usesNote && noteTotal === 0) blockedLabel = 'Add sizes above';
 
   const art = (option: Variant, label: string) => (design.image
     ? <img src={design.image} alt={label} />
@@ -228,7 +262,7 @@ function ProductPage({ designId }: { designId?: string }) {
                       aria-pressed={entry.size === size}
                       disabled={entry.soldOut}
                       aria-label={note ? `${entry.size}, ${note.toLowerCase()}` : entry.size}
-                      onClick={() => setSize(entry.size)}
+                      onClick={() => pickSize(entry)}
                     >
                       <span>{entry.size}</span>
                       {chest && <small>{chest}</small>}
@@ -246,7 +280,9 @@ function ProductPage({ designId }: { designId?: string }) {
 
           {variant.sizes.length === 0 && stockNote(variant) && <p className='product-stock'>{stockNote(variant)}</p>}
 
-          {usesNote && buyable && <SizeNoteBuilder key={variant.code} variant={variant} sizes={design.sizeNote!} />}
+          {usesNote && buyable && (
+            <SizeNoteBuilder key={variant.code} variant={variant} sizes={design.sizeNote!} onTotal={setNoteTotal} />
+          )}
 
           <div className='product-buy-row'>
             {!usesNote && buyable && (
@@ -255,29 +291,30 @@ function ProductPage({ designId }: { designId?: string }) {
                   −
                 </button>
                 <output aria-live='polite'>{quantity}</output>
-                <button type='button' onClick={() => setQuantity((q) => Math.min(9, q + 1))} aria-label='One more'>
+                <button
+                  type='button'
+                  disabled={quantity >= maxQuantity}
+                  onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
+                  aria-label='One more'
+                >
                   +
                 </button>
               </div>
             )}
-            {buyable ? (
-              <a className='product-buy' href={variant.orderUrl} target='_blank' rel='noreferrer'>
-                Buy on NUSync{!usesNote && total !== null && ` · ${formatPrice(total)}`}
+            {buyLink ? (
+              <a className='product-buy' href={buyLink} target='_blank' rel='noreferrer'>
+                Buy on NUSync{buyTotal !== null && ` · ${formatPrice(buyTotal)}`}
                 <GoArrowUpRight aria-hidden='true' />
               </a>
             ) : (
-              <span className='product-buy product-buy--off'>
-                {!store.open ? 'Store closed' : variant.soldOut ? 'Sold out' : 'Not in the store right now'}
-              </span>
+              <span className='product-buy product-buy--off'>{blockedLabel}</span>
             )}
           </div>
-          {buyable && (
+          {buyLink && (
             <p className='product-hint'>
-              Opens our NUSync store showing just this {variant.swatch ? 'colour' : 'item'}.
-              {variant.sizes.length > 0 && (size
-                ? ` Set ${quantity} on the ${size} row and check out.`
-                : ' Set the quantity for your size and check out.')}
-              {' '}You pay there with your NUS login.
+              Opens NUSync checkout with {buyQuantity} × {variant.label}
+              {chosen ? `, ${chosen.size}` : ''} already filled in.
+              {usesNote && ' Paste your size note there.'} You pay with your NUS login.
             </p>
           )}
 

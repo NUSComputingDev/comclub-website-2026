@@ -26,6 +26,8 @@ const sizeRank = (size: string) => SIZE_ORDER.findIndex((entry) => entry.split('
 const isSize = (label: string) => sizeRank(label) !== -1;
 
 interface StockRow {
+  /** NUSync's product id (the store row's cart_item_<id>). */
+  id: string;
   name: string;
   price: number;
   soldOut: boolean;
@@ -33,6 +35,7 @@ interface StockRow {
 }
 
 export interface SizeStock {
+  id: string;
   size: string;
   soldOut: boolean;
   available?: number;
@@ -48,6 +51,8 @@ export interface Variant {
   sizes: SizeStock[];
   /** For products without sizes. */
   available?: number;
+  /** NUSync product id, for products without sizes. */
+  id?: string;
   soldOut: boolean;
   /** False when the product isn't in the latest snapshot, e.g. it was renamed on NUSync. */
   inStore: boolean;
@@ -79,6 +84,21 @@ const rows: StockRow[] = stock.products;
 
 const orderUrl = (search: string) => `${merch.store.url}&search_word=${encodeURIComponent(search)}`;
 
+/*
+ * NUSync's store page is a GET form that submits to /store_cart_entry with one ticket_<id>=<quantity> per row.
+ * Building that link ourselves opens NUSync's checkout with the items and quantities already filled in.
+ * student_id is left empty, the same as the real form; NUSync uses the login instead.
+ */
+export function checkoutUrl(lines: { id: string; quantity: number }[]): string {
+  const storeId = new URL(merch.store.url).searchParams.get('store_id') ?? '';
+  const params = new URLSearchParams({ store_id: storeId, student_id: '' });
+  lines
+    .filter(({ quantity }) => quantity > 0)
+    .forEach(({ id, quantity }) => params.append(`ticket_${id}`, String(quantity)));
+  params.append('form_select_all', '0');
+  return `${new URL(merch.store.url).origin}/store_cart_entry?${params}`;
+}
+
 function buildVariant(variant: (typeof merch.designs)[number]['variants'][number]): Variant {
   const exact = rows.find((row) => row.name === variant.product);
   const prefix = `${variant.product} (`;
@@ -88,7 +108,7 @@ function buildVariant(variant: (typeof merch.designs)[number]['variants'][number
     .sort((a, b) => sizeRank(a.size) - sizeRank(b.size));
 
   const matched = exact ? [exact] : sized.map(({ row }) => row);
-  const sizes = sized.map(({ row, size }) => ({ size, soldOut: row.soldOut, available: row.available }));
+  const sizes = sized.map(({ row, size }) => ({ id: row.id, size, soldOut: row.soldOut, available: row.available }));
   const prices = matched.map((row) => row.price);
 
   return {
@@ -99,6 +119,7 @@ function buildVariant(variant: (typeof merch.designs)[number]['variants'][number
     price: prices.length ? Math.min(...prices) : null,
     sizes: exact ? [] : sizes,
     available: exact?.available,
+    id: exact?.id,
     soldOut: matched.length > 0 && matched.every((row) => row.soldOut),
     inStore: matched.length > 0,
     orderUrl: orderUrl(('code' in variant && variant.code) || variant.product),

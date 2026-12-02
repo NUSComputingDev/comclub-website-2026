@@ -17,12 +17,14 @@
 (() => {
   const rows = [...document.querySelectorAll('li.list-group-item')].filter((li) => /SGD/.test(li.innerText));
   const products = rows.map((li) => {
+    // Each row is <li id="cart_item_<id>">; the id is what the checkout link uses (ticket_<id>=quantity).
+    const id = li.id.replace(/\D/g, '');
     const name = (li.querySelector('h2')?.innerText || '').trim().replace(/\s+/g, ' ');
     const price = Number((li.innerText.match(/SGD\s*([\d.]+)/) || [])[1]);
     const soldOut = /sold out/i.test(li.innerText);
     // Only the seller view shows stock counts ("103 Available").
     const available = li.innerText.match(/(\d+)\s*\n?\s*Available/);
-    return available ? { name, price, soldOut, available: Number(available[1]) } : { name, price, soldOut };
+    return available ? { id, name, price, soldOut, available: Number(available[1]) } : { id, name, price, soldOut };
   });
 
   const params = new URLSearchParams(location.search);
