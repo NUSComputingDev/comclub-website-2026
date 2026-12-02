@@ -1,0 +1,39 @@
+/* Not a <section>: the global section rule in home/index.css would make it 80vh tall. */
+.home-merch {
+  @apply
+    flex
+    flex-col
+    gap-5
+    mx-4
+    my-12
+    p-6
+    rounded-2xl
+    border-2
+    border-outline
+    bg-white
+    sm:mx-8
+    sm:flex-row
+    sm:items-center
+    sm:justify-between
+    md:mx-12
+    lg:mx-20
+    lg:px-10
+  ;
+  box-shadow: 8px 8px 0 #365486;
+}
+
+.home-merch h2 {
+  @apply
+    font-heading
+    font-bold
+    text-3xl
+    text-primary
+  ;
+}
+
+.home-merch p {
+  @apply
+    mt-1
+    text-slate-600
+  ;
+}

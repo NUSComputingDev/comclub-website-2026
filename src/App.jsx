@@ -6,6 +6,8 @@ import {
   Events,
   Feedback,
   Home,
+  Merch,
+  MerchProduct,
   NotFound,
   Privacy,
   Resources,
@@ -39,6 +41,10 @@ function App() {
             </Route>
             <Route path='/resources' element={<Resources />} />
             <Route path='/feedback' element={<Feedback />} />
+            <Route path='/merch'>
+              <Route path='' element={<Merch />} />
+              <Route path=':designId' element={<MerchProduct />} />
+            </Route>
             <Route path='*' element={<NotFound />} />
           </Routes>
         </div>
