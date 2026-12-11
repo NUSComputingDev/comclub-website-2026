@@ -5,6 +5,7 @@ import { asset } from '../../lib/asset';
 import Timeline, { TimelineEvent } from './Timeline';
 import Officer, { ElectionOfficer } from './Officer';
 import Footer from './Footer';
+import roles from '../about/roles.json' with { type: 'json' };
 import './index.css';
 
 // Everything on this page comes from the club's By-Election Standing Orders
@@ -50,10 +51,20 @@ const timelineEvents: TimelineEvent[] = [
   },
 ];
 
+// Photos come from the 29th MC list on the About page, so they stay in sync.
+const committeePhotos = new Map(
+  Object.values(roles).flat().map((member) => [member.name, member.img]),
+);
+const officer = (name: string, role: string): ElectionOfficer => ({
+  name,
+  role,
+  img: committeePhotos.get(name) ?? '',
+});
+
 const officers: ElectionOfficer[] = [
-  { name: 'Gullapalli Chetan', role: 'Returning Officer', img: '/members/thumbs/GullapalliChetan.webp' },
-  { name: 'Yin Chengyan Amy', role: 'Election Officer', img: '/elections/candidates/yin_chengyan_amy.png' },
-  { name: 'Joshua Jacob Thomas', role: 'Election Officer', img: '/elections/candidates/joshua_jacob_thomas.png' },
+  officer('Gullapalli Chetan', 'Returning Officer'),
+  officer('Yin Chengyan Amy', 'Election Officer'),
+  officer('Joshua Jacob Thomas', 'Election Officer'),
 ];
 
 const consultationSigners = ['Gullapalli Chetan', 'Yin Chengyan Amy', 'Chan Shi Hui, Mikki'];

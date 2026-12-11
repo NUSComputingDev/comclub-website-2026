@@ -18,17 +18,13 @@ function Elections() {
         can play a part in the NUS Students&apos; Computing Club Elections
         today!
       </p>
-      <Link
-        to='/elections/by-elections'
-        className='mx-5 w-full max-w-3xl rounded-xl border-2 border-[#e58e26] bg-orange-50 p-5
-          text-center hover:bg-orange-100'
-      >
-        <p className='text-sm font-semibold uppercase tracking-wide text-[#e58e26]'>Happening now</p>
-        <p className='text-xl font-bold text-primary mt-1'>48th NUSSU EXCO Representative By-Elections</p>
-        <p className='text-neutral-600 mt-1'>
-          Two seats. Nominations open 12 Dec and close 15 Dec, 1200H. See how to run &rarr;
-        </p>
-      </Link>
+      <p className='text-neutral-500 text-lg text-center mx-5'>
+        We are also holding by-elections for two NUSSU EXCO Representatives.
+        Nominations close 15 Dec, 1200H.{' '}
+        <Link to='/elections/by-elections' className='text-[#e58e26] font-semibold underline'>
+          How to run
+        </Link>
+      </p>
       <Results />
       <Link to='/candidates' className='text-[#e58e26] font-semibold hover:underline'>
         Meet the 29th MC candidates &rarr;
