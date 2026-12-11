@@ -6,6 +6,7 @@ import HomeFeedback from './HomeFeedback';
 import HomeHero from './HomeHero';
 import HomeMerch from './HomeMerch';
 import NusPosts from './NusPosts';
+import { MERCH_ENABLED } from '../../lib/features';
 
 function Home() {
   return (
@@ -25,7 +26,7 @@ function Home() {
         ]}
       />
 
-      <HomeMerch />
+      {MERCH_ENABLED && <HomeMerch />}
 
       <HomeFeedback />
     </div>

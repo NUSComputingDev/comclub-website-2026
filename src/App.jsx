@@ -20,6 +20,7 @@ import NavigationBar from './layout/NavigationBar';
 import Footer from './layout/Footer';
 import SplashScreen from './layout/SplashScreen';
 import './App.css';
+import { MERCH_ENABLED } from './lib/features';
 
 function App() {
   const location = useLocation();
@@ -50,10 +51,12 @@ function App() {
               <Route path='by-elections' element={<ByElections />} />
               <Route path='candidates' element={<Navigate to='/candidates' replace />} />
             </Route>
-            <Route path='/merch'>
-              <Route path='' element={<Merch />} />
-              <Route path=':designId' element={<MerchProduct />} />
-            </Route>
+            {MERCH_ENABLED && (
+              <Route path='/merch'>
+                <Route path='' element={<Merch />} />
+                <Route path=':designId' element={<MerchProduct />} />
+              </Route>
+            )}
             <Route path='*' element={<NotFound />} />
           </Routes>
         </div>

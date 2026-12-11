@@ -3,6 +3,7 @@ import { IoMenu, IoClose } from 'react-icons/io5';
 import { useOutsideClick } from '../../hooks/use-outside-click';
 import NavigationMenuItem from './NavigationMenuItem';
 import './NavigationMenu.css';
+import { MERCH_ENABLED } from '../lib/features';
 
 function NavigationMenu() {
   const [isOpen, setIsOpen] = useState(false);
@@ -14,7 +15,7 @@ function NavigationMenu() {
     'Home': '/',
     'About': '/about',
     'Events': '/events',
-    'Merch': '/merch',
+    ...(MERCH_ENABLED ? { 'Merch': '/merch' } : {}),
     'Resources': '/resources',
     'Elections': '/elections',
     'Photos': 'https://www.flickr.com/photos/137141057@N04/albums/',

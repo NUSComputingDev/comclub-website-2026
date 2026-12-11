@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fa';
 import { IoMdMail } from 'react-icons/io';
 import './Footer.css';
+import { MERCH_ENABLED } from '../lib/features';
 
 function Footer() {
   const socialMediaLinks = [
@@ -48,7 +49,7 @@ function Footer() {
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Events', to: '/events' },
-    { label: 'Merch', to: '/merch' },
+    ...(MERCH_ENABLED ? [{ label: 'Merch', to: '/merch' }] : []),
     { label: 'Resources', to: '/resources' },
     { label: 'Feedback', to: '/feedback' },
   ];
