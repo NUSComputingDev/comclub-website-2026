@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
-import { useLocation, Routes, Route } from 'react-router-dom';
+import { Navigate, useLocation, Routes, Route } from 'react-router-dom';
 import {
   About,
   Article,
+  ByElections,
+  Candidates,
+  Elections,
   Events,
   Feedback,
   Home,
@@ -41,6 +44,12 @@ function App() {
             </Route>
             <Route path='/resources' element={<Resources />} />
             <Route path='/feedback' element={<Feedback />} />
+            <Route path='/candidates' element={<Candidates />} />
+            <Route path='/elections'>
+              <Route path='' element={<Elections />} />
+              <Route path='by-elections' element={<ByElections />} />
+              <Route path='candidates' element={<Navigate to='/candidates' replace />} />
+            </Route>
             <Route path='/merch'>
               <Route path='' element={<Merch />} />
               <Route path=':designId' element={<MerchProduct />} />

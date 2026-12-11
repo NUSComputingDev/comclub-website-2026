@@ -16,6 +16,7 @@ function NavigationMenu() {
     'Events': '/events',
     'Merch': '/merch',
     'Resources': '/resources',
+    'Elections': '/elections',
     'Photos': 'https://www.flickr.com/photos/137141057@N04/albums/',
   };
 
