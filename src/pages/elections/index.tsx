@@ -18,12 +18,20 @@ function Elections() {
         can play a part in the NUS Students&apos; Computing Club Elections
         today!
       </p>
-      <p className='text-neutral-500 text-lg text-center mx-5'>
-        Nominations for the 48th NUSSU EXCO Representative By-Elections close on 15 December 2026, 1200H.{' '}
-        <Link to='/elections/by-elections' className='text-[#e58e26] font-semibold underline'>
-          View details
+      <div className='flex flex-col items-center gap-4 mx-5 mt-4'>
+        <p className='text-neutral-600 text-lg text-center'>
+          <b className='text-primary'>48th NUSSU EXCO Representative By-Elections:</b>{' '}
+          nominations close on 15 December 2026, 1200H.
+        </p>
+        {/* Same look as the home page buttons. */}
+        <Link
+          to='/elections/by-elections'
+          className='px-6 py-3 rounded-lg border-2 border-primary bg-primary text-white font-subheading font-bold
+            transition-all duration-100 ease-out hover:scale-[1.05] hover:shadow-lg'
+        >
+          View by-election details
         </Link>
-      </p>
+      </div>
       <Results />
       <Link to='/candidates' className='text-[#e58e26] font-semibold hover:underline'>
         Meet the 29th MC candidates &rarr;
