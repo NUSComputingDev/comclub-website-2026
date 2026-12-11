@@ -31,3 +31,25 @@
     hover:md:scale-x-100
   ;
 }
+
+/* Links we want people to notice (set in NavigationMenu), in the site's orange accent. */
+.navigation-menu-item.is-featured {
+  @apply
+    text-[#e58e26]
+  ;
+}
+
+/* The page you are on: underline on desktop, shaded row in the mobile menu. */
+.navigation-menu-item.is-active {
+  @apply
+    rounded-md
+    bg-gray-100
+    md:bg-transparent
+  ;
+}
+
+.navigation-menu-item.is-active::before {
+  @apply
+    md:scale-x-100
+  ;
+}

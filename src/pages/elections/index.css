@@ -21,3 +21,22 @@
     text-primary
   ;
 }
+
+.by-election-committee {
+  @apply
+    flex
+    flex-wrap
+    justify-center
+    gap-x-6
+    gap-y-8
+    w-full
+    max-w-3xl
+    mx-auto
+    p-0
+    list-none
+  ;
+}
+
+.by-election-committee>.role-card-item {
+  flex: 0 0 11rem;
+}

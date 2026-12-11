@@ -3,9 +3,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { asset } from '../../lib/asset';
 import Timeline, { TimelineEvent } from './Timeline';
-import Officer, { ElectionOfficer } from './Officer';
 import Footer from './Footer';
-import roles from '../about/roles.json' with { type: 'json' };
+import RoleCard, { RoleMember } from '../about/RoleCard';
+import MemberModal from '../about/MemberModal';
+import { findCommitteeMember, useSelectedMember } from '../about/committee';
 import './index.css';
 
 // Everything on this page comes from the club's By-Election Standing Orders
@@ -51,21 +52,39 @@ const timelineEvents: TimelineEvent[] = [
   },
 ];
 
-// Photos come from the 29th MC list on the About page, so they stay in sync.
-const committeePhotos = new Map(
-  Object.values(roles).flat().map((member) => [member.name, member.img]),
-);
-const officer = (name: string, role: string): ElectionOfficer => ({
-  name,
-  role,
-  img: committeePhotos.get(name) ?? '',
+// The By-Election Committee, shown with the same cards as the About page.
+// The card title is their by-election role; their MC role sits above it.
+// Clicking a card opens their full About page profile.
+const byElectionRoles = [
+  { name: 'Gullapalli Chetan', role: 'Returning Officer' },
+  { name: 'Yin Chengyan Amy', role: 'Election Officer' },
+  { name: 'Joshua Jacob Thomas', role: 'Election Officer' },
+];
+
+const committee = byElectionRoles.flatMap(({ name, role }) => {
+  const member = findCommitteeMember(name);
+  return member ? [{ member, card: { ...member, title: role, section: member.title, isLead: false } }] : [];
 });
 
-const officers: ElectionOfficer[] = [
-  officer('Gullapalli Chetan', 'Returning Officer'),
-  officer('Yin Chengyan Amy', 'Election Officer'),
-  officer('Joshua Jacob Thomas', 'Election Officer'),
-];
+function ByElectionCommittee() {
+  const [selected, setSelected] = useSelectedMember();
+
+  const open = (card: RoleMember) => {
+    setSelected(committee.find(({ member }) => member.name === card.name)?.member ?? card);
+  };
+
+  return (
+    <div className='officers w-full px-5'>
+      <h1 className='my-8'>By-Election Committee</h1>
+      <ul className='by-election-committee'>
+        {committee.map(({ card }) => (
+          <RoleCard key={card.name} member={card} onSelect={open}></RoleCard>
+        ))}
+      </ul>
+      {selected && <MemberModal member={selected} onClose={() => setSelected(null)}></MemberModal>}
+    </div>
+  );
+}
 
 const consultationSigners = ['Gullapalli Chetan', 'Yin Chengyan Amy', 'Chan Shi Hui, Mikki'];
 
@@ -116,8 +135,8 @@ function ByElections() {
         </Link>
         <h1 className='title'>48th NUSSU EXCO Representative By-Elections</h1>
         <p className='text-neutral-500 text-xl text-center max-w-2xl'>
-          Nominations are open for two NUSSU Executive Committee (EXCO) Representative seats
-          for the NUS Students&apos; Computing Club.
+          Two NUSSU Executive Committee (EXCO) Representatives will be elected from
+          the NUS Students&apos; Computing Club.
         </p>
         <p className='text-center'>
           <a href={asset(NOMINATION_FORM)} className={linkClass}>Nomination form</a>
@@ -280,7 +299,7 @@ function ByElections() {
         </ol>
       </Section>
 
-      <Officer officers={officers} title='By-Election Committee' />
+      <ByElectionCommittee />
       <p className='text-neutral-500 text-center px-5 max-w-2xl'>
         This by-election is supervised by the NUSSU Union Election Committee. Disputes and appeals can be sent to{' '}
         <a href='mailto:nussu.president@u.nus.edu' className={linkClass}>nussu.president@u.nus.edu</a>,

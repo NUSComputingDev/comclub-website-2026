@@ -21,6 +21,9 @@ function NavigationMenu() {
     'Photos': 'https://www.flickr.com/photos/137141057@N04/albums/',
   };
 
+  // Shown in the orange accent on every page.
+  const featuredLinks = new Set(['Home', 'Elections']);
+
   return (
     <>
       <div className='navigation-menu-container'>
@@ -30,6 +33,7 @@ function NavigationMenu() {
               return <NavigationMenuItem
                 label={label}
                 link={link}
+                featured={featuredLinks.has(label)}
                 key={key}
               />;
             })
@@ -55,6 +59,7 @@ function NavigationMenu() {
                   label={label}
                   link={link}
                   dropdown={true}
+                  featured={featuredLinks.has(label)}
                   onClick={() => setIsOpen(false)}
                   key={key}
                 />;
