@@ -35,7 +35,8 @@ function Elections() {
             <div className='flex flex-col items-center gap-4 px-6 py-8 text-center'>
               <h2 className='text-2xl font-bold text-primary'>48th NUSSU EXCO Representative By-Elections</h2>
               <p className='text-neutral-600 text-lg'>
-                Nominations close on <b>15 December 2026, 1200H</b>.
+                Two NUSSU EXCO Representatives will be elected. Nominations close on{' '}
+                <b>15 December 2026, 1200H</b>.
               </p>
               <div className='flex flex-wrap justify-center gap-3'>
                 <Link to='/elections/by-elections' className={`${buttonClass} bg-primary text-white`}>
