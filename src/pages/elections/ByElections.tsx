@@ -43,7 +43,7 @@ const timelineEvents: TimelineEvent[] = [
   {
     title: 'Voting',
     date: '20 - 21 Dec 2026, Sunday and Monday',
-    description: 'Club Members vote for the EXCO Representatives.',
+    description: 'Club Members vote for the EXCO Representatives on NUSync.',
   },
   {
     title: 'Results',
@@ -282,7 +282,7 @@ function ByElections() {
       <Section id='voting-section' title='Voting and Results'>
         <ol className='list-decimal space-y-4 ml-4'>
           <li>
-            Voting period: <b><u>20 December 2026 - 21 December 2026</u></b>. Details on how to vote will be sent to all Club Members.
+            Voting period: <b><u>20 December 2026 - 21 December 2026</u></b>. Voting will be held online on NUSync. Details on how to vote will be sent to all Club Members.
           </li>
           <li>
             If there are two candidates or fewer, a Vote of Confidence will be held. A candidate is elected if they receive Yes votes from at least half of all valid votes cast.
