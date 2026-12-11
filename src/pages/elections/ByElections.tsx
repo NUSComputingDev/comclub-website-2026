@@ -22,32 +22,32 @@ const timelineEvents: TimelineEvent[] = [
   {
     title: 'Nominations open',
     date: '12 Dec 2026, Saturday',
-    description: 'Download the nomination form, get it signed, and send it in.',
+    description: 'Nomination forms can be submitted from this date.',
   },
   {
     title: 'Nominations close',
     date: '15 Dec 2026, Tuesday 1200H',
-    description: `Last chance to email your form to ${SUBMIT_EMAIL}. We will tell every nominee whether their nomination is accepted.`,
+    description: `Nomination forms must reach ${SUBMIT_EMAIL} by 1200H.`,
   },
   {
     title: 'Campaigning',
     date: '16 - 18 Dec 2026, Wednesday to Friday',
-    description: 'Candidates can put up posters and post online to tell members why they are running.',
+    description: 'Candidates whose nominations are accepted may campaign.',
   },
   {
     title: 'Cooling-off day',
     date: '19 Dec 2026, Saturday',
-    description: 'No campaigning. Physical posters come down and no new online posts go up.',
+    description: 'No campaigning is allowed on this day.',
   },
   {
     title: 'Voting',
     date: '20 - 21 Dec 2026, Sunday and Monday',
-    description: 'Club members vote. How to vote will be sent to members before polls open.',
+    description: 'Club Members vote for the EXCO Representatives.',
   },
   {
     title: 'Results',
     date: '22 Dec 2026, Tuesday',
-    description: 'Results are sent to the Union Election Committee and posted on this page.',
+    description: 'Results are released.',
   },
 ];
 
@@ -77,12 +77,6 @@ const documents = [
   { title: 'NUSSU Constitution (Rev Ed Jul 2026)', link: '/elections/NUSSU_Constitution_Rev_Ed_Jul_2026.pdf' },
   { title: 'NUS Regulation 9', link: '/elections/NUS_Regulation_9.pdf' },
   { title: 'NUS Computing Club Constitution', link: '/elections/NUS Computing Club Constitution.pdf' },
-];
-
-const keyFacts = [
-  { label: 'Seats', value: '2', note: 'NUSSU EXCO Representatives' },
-  { label: 'Nominations', value: '12 - 15 Dec', note: 'Closes 1200H on 15 Dec' },
-  { label: 'Voting', value: '20 - 21 Dec', note: 'Results on 22 Dec' },
 ];
 
 function Section({ id, title, subtitle, children }: {
@@ -122,98 +116,81 @@ function ByElections() {
         </Link>
         <h1 className='title'>48th NUSSU EXCO Representative By-Elections</h1>
         <p className='text-neutral-500 text-xl text-center max-w-2xl'>
-          The Computing Club is electing{' '}
-          <span className='text-[#e58e26] font-semibold'>two</span>{' '}
-          NUSSU Executive Committee Representatives to sit on the NUSSU Union Council.
+          Nominations are open for two NUSSU Executive Committee (EXCO) Representative seats
+          for the NUS Students&apos; Computing Club.
         </p>
-      </div>
-
-      <div className='grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl px-5'>
-        {keyFacts.map((fact) => (
-          <div key={fact.label} className='rounded-xl border border-neutral-200 bg-white p-5 text-center shadow-sm'>
-            <p className='text-sm font-medium text-neutral-500'>{fact.label}</p>
-            <p className='text-3xl font-bold text-primary mt-1'>{fact.value}</p>
-            <p className='text-sm text-neutral-500 mt-1'>{fact.note}</p>
-          </div>
-        ))}
-      </div>
-
-      <div className='flex flex-wrap justify-center gap-3 px-5'>
-        <a
-          href={asset(NOMINATION_FORM)}
-          className='rounded-lg bg-primary px-5 py-3 font-semibold text-white hover:opacity-90'
-        >
-          Download nomination form
-        </a>
-        <a
-          href={asset(CLUB_STANDING_ORDERS)}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='rounded-lg border border-primary px-5 py-3 font-semibold text-primary hover:bg-neutral-50'
-        >
-          Read the standing orders
-        </a>
+        <p className='text-center'>
+          <a href={asset(NOMINATION_FORM)} className={linkClass}>Nomination form</a>
+          <span className='text-neutral-400 mx-3'>|</span>
+          <a href={asset(CLUB_STANDING_ORDERS)} target='_blank' rel='noopener noreferrer' className={linkClass}>
+            By-Election Standing Orders
+          </a>
+        </p>
       </div>
 
       <Timeline
         events={timelineEvents}
         blurb={
           <span className='text-sm tracking-wide font-medium'>
-            All dates follow the timeline set by the{' '}
-            <span className='text-primary font-bold'>NUSSU Union Election Committee</span>{' '}
-            for every club holding by-elections this December.
+            These dates are set by the{' '}
+            <span className='text-primary font-bold'>NUSSU Union Election Committee</span>.
           </span>
         }
       />
 
-      <Section id='eligibility-section' title='Who can run' subtitle='Check this before you start on the form.'>
+      <Section id='eligibility-section' title='Eligibility'>
         <ol className='list-decimal space-y-4 ml-4'>
           <li>
-            You must be a Club Member<strong className='text-red-600'>*</strong>. Every Club Member can run and can vote.
+            Only a Club Member<strong className='text-red-600'>*</strong> can run and vote in this by-election.
           </li>
           <li>
-            You can only run for NUSSU EXCO Representative in this by-election. There are no Management Committee seats up for election.
+            Members can only run as a NUSSU EXCO Representative in this by-election.
           </li>
           <li>
-            You are <b>not</b> eligible if you are:
+            You are NOT eligible if you are:
             <ol className={subList} style={{ listStyle: 'lower-alpha' }}>
               <li>found guilty of a disciplinary offence under NUS Statute 6, Regulations 10 and 10A; or</li>
-              <li>under academic warning or probation this year.</li>
+              <li>under academic warning or probation in AY26/27.</li>
             </ol>
           </li>
           <li>
-            You cannot run as an EXCO Representative for more than one constituent club.
+            You may not run as an EXCO Representative for more than one constituent club.
           </li>
           <li>
-            The Union Election Committee runs a background check on every nominee.
+            The Union Election Committee conducts a background check on all nominees.
           </li>
         </ol>
         <p className='text-red-600 mt-4'>
-          <strong>*</strong> A Club Member is a full-time undergraduate in AY26/27 registered under the School of Computing.
-          Students in the College of Design and Engineering whose primary major is Computer Engineering are members too.
+          <strong>*</strong> All full-time undergraduates registered under the School of Computing in AY26/27 are Club Members.
+          Students in the College of Design and Engineering who have declared Computer Engineering as their primary major are also Club Members.
         </p>
       </Section>
 
       <Divider />
 
-      <Section id='nomination-section' title='How to nominate yourself' subtitle={`Send everything in by ${NOMINATION_DEADLINE}.`}>
+      <Section id='nomination-section' title='Nominations'>
         <ol className='list-decimal space-y-4 ml-4'>
           <li>
-            Download the{' '}
-            <a href={asset(NOMINATION_FORM)} className={linkClass}>48th NUSSU EXCO Representative By-Elections Nomination Form</a>{' '}
-            and fill in your details. Attach a recent photo of yourself.
+            Nomination period: <b><u>12 December 2026 - {NOMINATION_DEADLINE}</u></b>
           </li>
           <li>
-            Get a <b>proposer</b> and a <b>seconder</b> to sign it.
+            Submit the{' '}
+            <a href={asset(NOMINATION_FORM)} className={linkClass}>48th NUSSU EXCO Representative By-Elections Nomination Form</a>{' '}
+            to{' '}
+            <a href={`mailto:${SUBMIT_EMAIL}`} className={linkClass}>{SUBMIT_EMAIL}</a>{' '}
+            by <b><u>{NOMINATION_DEADLINE}</u></b>. A recent photograph must be attached to the form.
+          </li>
+          <li>
+            Each form must be signed by a proposer and a seconder.
             <ol className={subList} style={{ listStyle: 'lower-alpha' }}>
               <li>Both must be Club Members.</li>
-              <li>You cannot propose or second your own form.</li>
-              <li>Members of the Election Committee (listed below) cannot propose or second.</li>
+              <li>A candidate cannot be their own proposer or seconder.</li>
+              <li>Members of the By-Election Committee cannot be proposers or seconders.</li>
               <li>A Management Committee member may propose or second more than one form.</li>
             </ol>
           </li>
           <li>
-            <b>Consult</b> one of these Management Committee members, who are also on the 48th NUSSU Council, about the roles and duties of an EXCO Representative. They sign Part III of the form to show the consultation happened. Signing is not an endorsement.
+            Before submitting, candidates must consult one of the following Management Committee members on the roles and duties of a NUSSU EXCO Representative. That member signs Part III of the form.
             <ol className={subList} style={{ listStyle: 'lower-alpha' }}>
               {consultationSigners.map((name) => (
                 <li key={name}>{name}</li>
@@ -221,93 +198,93 @@ function ByElections() {
             </ol>
           </li>
           <li>
-            Sign the declaration in Part IV, then email the completed form to{' '}
-            <a href={`mailto:${SUBMIT_EMAIL}`} className={linkClass}>{SUBMIT_EMAIL}</a>{' '}
-            by <b><u>{NOMINATION_DEADLINE}</u></b>.
-          </li>
-          <li>
-            We will tell you whether your nomination is accepted by the end of the nomination period.
+            The By-Election Committee will inform all nominees whether their nomination is accepted by the end of the nomination period.
           </li>
         </ol>
       </Section>
 
       <Divider />
 
-      <Section title='If something goes wrong with your nomination'>
+      <Section title='Rejections and Withdrawals'>
         <ol className='list-decimal space-y-4 ml-4'>
           <li>
-            The Election Committee can reject a form that is incomplete, irregular, or contains false information. If that happens, we will tell you in writing, with reasons, within 1 day of nominations closing.
+            The By-Election Committee may reject forms that are incomplete, irregular or contain false information. Rejected nominees will be informed in writing, with reasons, no later than 1 day after the nomination period ends.
           </li>
           <li>
-            You can ask us to review the decision within 2 days of nominations closing. Our final decision comes within 3 days.
+            A rejected nominee may request a review by the By-Election Committee no later than 2 days after the nomination period ends. The final decision will be made no later than 3 days after the nomination period ends.
           </li>
           <li>
-            You can then ask the Union Election Committee to review it within 4 days of nominations closing. Their decision is final, and voting goes ahead on the planned dates either way.
+            The nominee may then request a review by the Union Election Committee no later than 4 days after the nomination period ends. The decision of the Union Election Committee is final. Voting will still take place on the stated dates.
           </li>
           <li>
-            To withdraw, email us a signed letter of withdrawal with your reasons. Until we get one, your nomination stands.
+            To withdraw, email a signed letter of withdrawal with your reasons to{' '}
+            <a href={`mailto:${SUBMIT_EMAIL}`} className={linkClass}>{SUBMIT_EMAIL}</a>.
+            A nomination remains valid until this letter is received.
           </li>
         </ol>
       </Section>
 
       <Divider />
 
-      <Section id='campaigning-section' title='Campaigning' subtitle='16 to 18 December 2026'>
+      <Section id='campaigning-section' title='Campaigning'>
         <ol className='list-decimal space-y-4 ml-4'>
           <li>
-            Once your nomination is accepted, you can put up posters and flyers and post online to tell members you are running. Nothing that becomes a nuisance or harms the reputation of NUSSU or its clubs.
+            Campaign period: <b><u>16 December 2026 - 18 December 2026</u></b>
           </li>
           <li>
-            Physical posters can only go on the General Notice Boards of any faculty. Each one must:
+            Candidates may use physical and online publicity materials, such as posters and flyers. These must not cause a public nuisance or harm the reputation of NUSSU or its constituent clubs.
+          </li>
+          <li>
+            Physical materials may only be displayed on the General Notice Boards of any faculty, and must:
             <ol className={subList} style={{ listStyle: 'lower-alpha' }}>
               <li>
-                show this exact phrase:{' '}
+                include the exact phrase{' '}
                 <span className='font-semibold'>&ldquo;{PUBLICITY_PHRASE}&rdquo;</span>{' '}
                 or <span className='font-semibold'>&ldquo;NUSSU 48th EXCO Representative By-Elections&rdquo;</span>;
               </li>
               <li>be no larger than A3; and</li>
-              <li>carry the NUSSU noticeboard stamp or the club stamp.</li>
+              <li>bear the NUSSU noticeboard stamp or the club stamp.</li>
             </ol>
           </li>
           <li>
-            Short forms like &ldquo;Comp Club EXCO Rep Elections&rdquo; do not count. Posters that break the rules are taken down, and we can ask you to remove online posts that break them too.
+            Materials that do not follow these rules will be removed. The Union Election Committee and the By-Election Committee may also ask candidates to remove online materials that do not follow them.
           </li>
           <li>
-            Not sure if something is allowed? Ask us before you put it up.
+            Candidates who are unsure whether a material is allowed should check with the By-Election Committee first.
           </li>
           <li>
-            19 December is the cooling-off day. Take down physical posters 24 hours before voting starts. Online posts already up can stay, but do not make or share new ones.
+            19 December 2026 is the cooling-off day. Physical materials must be removed 24 hours before voting starts. Existing online materials may stay up, but no new online materials may be created or shared.
           </li>
         </ol>
       </Section>
 
       <Divider />
 
-      <Section id='voting-section' title='Voting and results' subtitle='20 to 21 December 2026'>
+      <Section id='voting-section' title='Voting and Results'>
         <ol className='list-decimal space-y-4 ml-4'>
           <li>
-            Voting is open to all Club Members. We will send details on how to vote before polls open.
+            Voting period: <b><u>20 December 2026 - 21 December 2026</u></b>. Details on how to vote will be sent to all Club Members.
           </li>
           <li>
-            <b>Two candidates or fewer:</b> it is a Vote of Confidence. You vote Yes, No or Abstain for each candidate. A candidate is elected with Yes votes from at least half of the valid votes cast.
+            If there are two candidates or fewer, a Vote of Confidence will be held. A candidate is elected if they receive Yes votes from at least half of all valid votes cast.
           </li>
           <li>
-            <b>More than two candidates:</b> it is a Contested Vote. The two candidates with the most valid votes are elected. A tie for a seat goes to a runoff.
+            If there are more than two candidates, a Contested Vote will be held. The two candidates with the most valid votes are elected. A tie will be decided by a runoff.
           </li>
           <li>
-            Abstain votes do not count towards the number of valid votes. Candidates may vote for themselves.
+            Abstain votes are not counted as valid votes. Candidates may vote for themselves.
           </li>
           <li>
-            Results are announced within 3 working days of voting and posted here.
+            Results will be announced within 3 working days of voting and posted on this page.
           </li>
         </ol>
       </Section>
 
       <Officer officers={officers} title='By-Election Committee' />
       <p className='text-neutral-500 text-center px-5 max-w-2xl'>
-        The Union Election Committee supervises this election. For disputes or appeals, email{' '}
-        <a href='mailto:nussu.president@u.nus.edu' className={linkClass}>nussu.president@u.nus.edu</a>{' '}
-        and copy vicepresident.int@u.nus.edu and gensec@u.nus.edu.
+        This by-election is supervised by the NUSSU Union Election Committee. Disputes and appeals can be sent to{' '}
+        <a href='mailto:nussu.president@u.nus.edu' className={linkClass}>nussu.president@u.nus.edu</a>,
+        with vicepresident.int@u.nus.edu and gensec@u.nus.edu in CC.
       </p>
 
       <div className='w-full mx-auto px-5 py-8 bg-white h-full' id='documents-section'>

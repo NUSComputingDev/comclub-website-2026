@@ -19,10 +19,9 @@ function Elections() {
         today!
       </p>
       <p className='text-neutral-500 text-lg text-center mx-5'>
-        We are also holding by-elections for two NUSSU EXCO Representatives.
-        Nominations close 15 Dec, 1200H.{' '}
+        Nominations for the 48th NUSSU EXCO Representative By-Elections close on 15 December 2026, 1200H.{' '}
         <Link to='/elections/by-elections' className='text-[#e58e26] font-semibold underline'>
-          How to run
+          View details
         </Link>
       </p>
       <Results />
